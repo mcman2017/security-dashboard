@@ -11,6 +11,14 @@ Two parts, one repo:
 | **Headlamp plugin** (this repo's root, `src/`) | Adds the Security Scans sidebar: Overview, Vulnerabilities, Configuration, RBAC, Compliance, Exposed Secrets, Host OS, and Suppressions pages. |
 | **Scan backend** (`backend/`, installed via the [Helm chart](charts/security-dashboard)) | FastAPI service that launches [Trivy](https://trivy.dev) scans as Kubernetes Jobs — CIS Benchmark, NSA/CISA hardening, or a full cluster vulnerability scan — parses and stores the findings, and serves them to the plugin. |
 
+## Status
+
+Version 0.8.0. It ran on one cluster, the nine-node home lab I built, from July to December 2026, with the host scanners on every node. A fire destroyed that cluster on 13 December 2026, so nothing runs it today.
+
+No release has been published yet. The chart, the plugin tarball and the plugin image named under Install are not in a registry; until a first release is cut, build from source (see Development). The backend has 50 tests and the plugin has no automated tests yet. The automated remediation on the roadmap has not been started.
+
+I designed and reviewed this project. AI coding agents wrote much of the code, and most commits carry their co-author line.
+
 ## How it compares
 
 Existing Headlamp security plugins ([headlamp-trivy](https://artifacthub.io/packages/headlamp/headlamp-trivy/headlamp_trivy),
@@ -43,6 +51,8 @@ the cluster. That identity needs `services/proxy` access in the `security-dashbo
 
 ## Install
 
+> Not published yet. The three routes below describe the install as designed; none of the artifacts they name exists in a registry today. See Status.
+
 ### 1. Backend (Helm)
 
 ```bash
@@ -74,7 +84,7 @@ config:
     enabled: true
     plugins:
       - name: headlamp-security-dashboard
-        source: https://github.com/mcman2017/security-dashboard/releases/download/v0.5.0/headlamp-security-dashboard-0.5.0.tar.gz
+        source: https://github.com/mcman2017/security-dashboard/releases/download/v0.8.0/headlamp-security-dashboard-0.8.0.tar.gz
 ```
 
 **Air-gapped / initContainer:** the repo's root `Dockerfile` builds
