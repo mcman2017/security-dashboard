@@ -13,7 +13,7 @@ Two parts, one repo:
 
 ## Status
 
-Version 0.8.0. It ran on one cluster, the nine-node home lab I built, from July to December 2026, with the host scanners on every node. A fire destroyed that cluster on 13 December 2026, so nothing runs it today.
+Version 0.8.0. It ran on one nine-node cluster I built, the Blue Sail Technologies hybrid cloud / AI frontier sandbox and enterprise testing environment, from July to December 2026, with the host scanners on every node. A fire destroyed that cluster on 13 December 2026, so nothing runs it today.
 
 No release has been published yet. The chart, the plugin tarball and the plugin image named under Install are not in a registry; until a first release is cut, build from source (see Development). The backend has 50 tests and the plugin has no automated tests yet. The automated remediation on the roadmap has not been started.
 
